@@ -1,3 +1,5 @@
+Citation: The blazer c code and blazer interface were developed by Landon Harris, they were not developed by members of the senior design team. The objective of the project is to develop an algorithm based on the inputs/outputs that the Blazer Model provides.
+
 ‼️‼️‼️‼️VERY IMPORTANT NOTE‼️‼️‼️‼️: 
 
 IF YOU ARE SENIOR DESIGN, NAVIGATE TO BLAZER_INTERFACE_SETUP.md AND FOLLOW INSTRUCTIONS
