@@ -1,0 +1,13 @@
+.git
+.vscode
+blazer_c_code
+blazer_c_code_test.py
+blazer_interface_test.py
+BLAZER_INTERFACE_SETUP.md
+BLAZER_SETUP.md
+README.md
+blazer-interface2/.idea
+blazer-interface2/build
+blazer-interface2/blazer_model.egg-info
+**/__pycache__
+**/*.py[cod]

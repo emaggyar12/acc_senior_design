@@ -14,6 +14,70 @@ has a simple (and flexible) interface that is returned as a numpy array.
    pip install -e .
     ```
 
+## Run with Docker
+
+The Docker image uses Python 3.11 and includes C/C++ build tools and CMake.
+Build it from the repository root so Docker can copy the `blazer-interface2`
+package and its bundled simulation models:
+
+```bash
+docker build -t blazer-interface2 -f Dockerfile .
+```
+
+Start an interactive Python session with the interface installed. The `>>>`
+prompt is where you enter the Python commands below:
+
+```bash
+docker run --rm -it blazer-interface2
+```
+
+Create the pedal-controlled environment and reset it to initialize the model.
+`reset()` returns the initial 19-value state; `state[0]` is the vehicle speed
+in meters per second:
+
+```python
+import numpy as np
+from blazer_model.envs.pedal_only import PedalEnv
+
+env = PedalEnv()
+state = env.reset(drive_trace="US06", SOC=70, time_gap=2.5, set_speed=30)
+print("Initial speed:", state[0], "m/s")
+```
+
+Advance the simulation by calling `step()` with an accelerator and brake
+command. Each command is a two-element NumPy array in `[accelerator, brake]`
+order, with each pedal ranging from `0.0` (released) to `1.0` (fully pressed).
+`step()` returns the next state, reward, whether the drive trace is finished,
+and extra information. This example runs up to 150 steps, accelerating for the
+first 100 and then braking:
+
+```python
+for step in range(150):
+    action = np.array([0.5, 0.0]) if step < 100 else np.array([0.0, 0.5])
+    state, reward, done, info = env.step(action)
+    print(f"Step {step}: {state[0]:.2f} m/s")
+    if done:
+        break
+```
+
+When finished, enter `exit()` or press Ctrl+D to leave Python and stop the
+container. To run your own script instead of using the interactive prompt, save
+it as `my_simulation.py` and mount its directory into the container. Replace
+the host path in the command with the directory containing your script:
+
+```bash
+docker run --rm -it -v "/path/to/scripts:/workspace" -w /workspace blazer-interface2 python my_simulation.py
+```
+
+In PowerShell, use a Windows host path:
+
+```powershell
+docker run --rm -it -v "C:\path\to\scripts:/workspace" -w /workspace blazer-interface2 python my_simulation.py
+```
+
+The first environment initialization may compile the bundled model; the
+container includes the compiler and CMake needed for that step.
+
 ## Interface
 
 The model has 3 main interface functions:
